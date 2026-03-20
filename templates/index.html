@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Caption Generator</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+:root{
+    --bg:#0a0a0f;
+    --card:#12121a;
+    --border:#1e1e2e;
+    --accent:#7c6aff;
+    --accent2:#ff6ab0;
+    --text:#e8e8f0;
+    --muted:#6b6b80;
+}
+
+body{
+    font-family:'DM Sans',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:40px 20px;
+
+    background-image:
+        radial-gradient(circle at 70% 10%, rgba(124,106,255,.12), transparent 60%),
+        radial-gradient(circle at 20% 80%, rgba(255,106,176,.08), transparent 60%);
+}
+
+/* HEADER */
+header{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.badge{
+    display:inline-block;
+    padding:5px 15px;
+    border:1px solid rgba(124,106,255,.4);
+    border-radius:50px;
+    font-size:11px;
+    color:var(--accent);
+    font-weight:700;
+    letter-spacing:.1em;
+    margin-bottom:15px;
+}
+
+
+.subtitle{
+    margin-top:10px;
+    color:var(--muted);
+}
+
+/* CARD */
+.card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:30px;
+    width:100%;
+    max-width:600px;
+}
+
+/* DROP ZONE */
+.drop-zone{
+    border:2px dashed var(--border);
+    padding:30px;
+    border-radius:12px;
+    text-align:center;
+    position:relative;
+    transition:.3s;
+}
+
+.drop-zone:hover{
+    border-color:var(--accent);
+    background:rgba(124,106,255,.05);
+}
+
+.drop-zone input{
+    position:absolute;
+    inset:0;
+    opacity:0;
+    cursor:pointer;
+}
+
+.drop-icon{
+    font-size:30px;
+}
+
+.file-name{
+    margin-top:10px;
+    color:var(--accent2);
+    font-size:13px;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    margin-top:20px;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    opacity:.9;
+}
+
+/* RESULT */
+.result{
+    margin-top:25px;
+    animation:fadeUp .4s ease;
+}
+
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.result img{
+    width:100%;
+    border-radius:10px;
+    margin-top:15px;
+}
+
+.caption-box{
+    margin-top:15px;
+    padding:15px;
+    background:rgba(124,106,255,.1);
+    border-radius:10px;
+}
+
+.caption-text{
+    font-style:italic;
+    line-height:1.6;
+}
+
+footer{
+    margin-top:30px;
+    color:var(--muted);
+    font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="badge">AI Captioning</div>
+    <h1 style="color: white;">Image Caption Generator</h1>
+    <p class="subtitle">Upload an image to generate captions</p>
+</header>
+
+<div class="card">
+
+<form method="POST" enctype="multipart/form-data">
+    <div class="drop-zone">
+        <input type="file" name="image" id="fileInput" required>
+        <div class="drop-icon">🖼️</div>
+        <p>Click or drag image to upload</p>
+        <p class="file-name" id="fileName"></p>
+    </div>
+
+    <div style="margin-top: 15px; display: flex; align-items: center; justify-content: center; gap: 8px;">
+        <input type="checkbox" id="beam_search" name="beam_search" style="width: 18px; height: 18px;">
+        <label for="beam_search" style="color: var(--muted); font-size: 14px; cursor: pointer;">
+            Use Beam Search (better quality, slower)
+        </label>
+    </div>
+
+    <button type="submit" id="btn">Generate Caption</button>
+</form>
+
+{% if image or caption %}
+<div class="result">
+
+    {% if image %}
+        <img src="{{ image }}">
+    {% endif %}
+
+    {% if caption %}
+    <div class="caption-box">
+        <h4>Generated Caption</h4>
+        <p class="caption-text">{{ caption }}</p>
+    </div>
+    {% endif %}
+
+</div>
+{% endif %}
+
+</div>
+
+<footer>Powered by your AI model 🚀</footer>
+
+<script>
+const input = document.getElementById("fileInput");
+const fileName = document.getElementById("fileName");
+const btn = document.getElementById("btn");
+
+input.addEventListener("change",()=>{
+    if(input.files[0]){
+        fileName.textContent = input.files[0].name;
+    }
+});
+
+document.querySelector("form").addEventListener("submit",()=>{
+    btn.textContent="Generating...";
+    btn.disabled=true;
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,11 @@
+myenv/
+
+# SimhaCLI config (contains API keys, do not commit)
+.simhacli/
+
+dataset/
+
+models/
+
+best_model.pth
+
