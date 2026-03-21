@@ -1,3 +1,7 @@
+__pycache__/
+
+.qodo/
+
 myenv/
 
 # SimhaCLI config (contains API keys, do not commit)
@@ -5,7 +9,11 @@ myenv/
 
 dataset/
 
+static/
+
 models/
 
 best_model.pth
+
+.gitignore
 

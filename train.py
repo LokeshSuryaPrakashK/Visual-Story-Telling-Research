@@ -193,8 +193,8 @@ def main():
 
     # Dataset
     dataset = FlickrDataset(
-        root_dir="../dataset/resized_images",
-        captions_file="../dataset/captions.txt",
+        root_dir="dataset/resized_images",
+        captions_file="dataset/captions.txt",
         freq_threshold=FREQ_THRESH,
     )
     VOCAB     = dataset.vocab
@@ -388,6 +388,9 @@ def main():
             f"lr={optimizer.param_groups[0]['lr']:.2e}"
         )
 
+        # ── LOG FILE SETUP ─────────────────────────────
+        log_file = "generated_report.txt"
+
         # ── WRITE TO FILE ─────────────────────────────
         with open(log_file, "a") as f:
             f.write(
@@ -414,8 +417,7 @@ def main():
 
     print(f"\n✅ Done. Best BLEU-4: {best_bleu:.4f}")
 
-    # ── LOG FILE SETUP ─────────────────────────────
-    log_file = "generated_report.txt"
+    
 
 
 
